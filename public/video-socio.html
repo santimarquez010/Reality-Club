@@ -9,9 +9,17 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- vturb: conecta desde el inicio para que el video y su headline lleguen antes -->
+<link rel="preconnect" href="https://scripts.converteai.net">
+<link rel="preconnect" href="https://cdn.converteai.net">
+<link rel="preconnect" href="https://images.converteai.net">
+<link rel="preload" as="script" href="https://scripts.converteai.net/20ea845f-a13d-40c8-b3b4-169ed8f1ad07/players/6b0b50daf6a0ffa417b38182/v4/player.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@500;700;800;900&amp;display=swap">
+<!-- Las fuentes cargan sin frenar la página (mientras llegan se ve la letra del sistema) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@500;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@500;700;800;900&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@500;700;800;900&amp;display=swap"></noscript>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -44,7 +52,9 @@ a{color:inherit}
 /* Headline */
 
 /* Recuadro del video */
-.vsl{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;border:1px solid rgba(37,213,233,0.55);box-shadow:0 0 0 6px rgba(37,213,233,0.07),0 0 60px rgba(37,213,233,0.25),0 30px 60px rgba(0,0,0,0.5)}
+.vsl{position:relative;width:100%;background:transparent;container-type:inline-size}
+/* Reserva el alto final del reproductor de vturb (headline + video) para que la página no salte al cargar. Medido: alto ≈ 29px + 92.35% del ancho */
+.vsl vturb-smartplayer{min-height:calc(29px + 92.35cqw)}
 .vsl > iframe,.vsl > video,.vsl > div:not(.vsl-ph){position:absolute;inset:0;width:100%;height:100%;border:0}
 .vsl-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 45%,#0A3A3F 0%,#000 75%);color:rgba(255,255,255,0.6);font-size:14px}
 .vsl-play{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#25D5E9;color:#041E21;box-shadow:0 0 0 10px rgba(37,213,233,0.18),0 0 40px rgba(37,213,233,0.6);animation:pulse 2.4s ease-in-out infinite}
@@ -89,12 +99,9 @@ a{color:inherit}
     </div>
 
 
-    <!-- VIDEO: pega aquí el código de vturb (trae el headline incluido), dentro de <div class="vsl" id="vsl">, y borra el bloque vsl-ph -->
+    <!-- VIDEO: reproductor de vturb (trae el headline incluido) -->
     <div class="vsl" id="vsl">
-      <div class="vsl-ph">
-        <span class="vsl-play" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
-        <span>Aquí va el video</span>
-      </div>
+      <vturb-smartplayer id="vid-6b0b50daf6a0ffa417b38182" style="display: block; margin: 0 auto; width: 100%; "><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: calc(29px + 92.35%) 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/20ea845f-a13d-40c8-b3b4-169ed8f1ad07/players/6b0b50daf6a0ffa417b38182/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
 
     <p class="below">Crea tus anuncios y vende <strong class="hl">Reality Club</strong> con un <strong class="hl">50% de comisión</strong>. Te llegan los dólares <strong>directo a tu celular</strong>.</p>
